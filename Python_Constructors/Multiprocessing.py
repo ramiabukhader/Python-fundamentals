@@ -22,8 +22,8 @@ def countDown():
 
 if __name__ == "__main__":
     #initiate the worker
-    workerUp = mp.Process(target=countUp())
-    workerDown = mp.Process(target=countDown())
+    workerUp = mp.Process(target=countUp)
+    workerDown = mp.Process(target=countDown)
 
     # Start the workers
     workerUp.start()
@@ -38,6 +38,6 @@ def cube(x):
     return x**3
 
 if __name__ == "__main__":
-    pool = Pool(5)
-    result = pool.map(cube, [1, 2, 3, 4, 5, 6 , 66, 7,7333, 4345])
+    with Pool(5) as pool:
+        result = pool.map(cube, [1, 2, 3, 4, 5, 6 , 66, 7,7333, 4345])
     print(result)
