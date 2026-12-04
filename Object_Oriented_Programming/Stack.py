@@ -60,11 +60,9 @@ def checkParenthis(str):
                 balancingbrackets = pushChars[popChars.index(c)]
                 if stackTop != balancingbrackets:
                     return False
-                else:
-                    return True
         else:
             return False
         
-    return not stack.isEmpty()
+    return stack.isEmpty()
 
 print(checkParenthis("()("))
